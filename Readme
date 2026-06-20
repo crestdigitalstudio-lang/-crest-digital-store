@@ -1,0 +1,182 @@
+# Modern E-Commerce Store
+
+A beautiful, fully-featured e-commerce storefront built with Next.js, TypeScript, Tailwind CSS, and Stripe for payments.
+
+## Features
+
+- **Modern Design**: Clean, professional UI with smooth animations and micro-interactions
+- **Responsive**: Fully responsive design that works on all devices
+- **Shopping Cart**: Full cart functionality with context-based state management
+- **Stripe Integration**: Secure payment processing with Stripe Checkout
+- **Product Catalog**: Dynamic product pages with slug-based routing
+- **Newsletter Signup**: Email capture with Supabase backend
+- **SEO Optimized**: Sitemap, robots.txt, and meta tags
+- **Performance**: Optimized images, code splitting, and lazy loading
+
+## Tech Stack
+
+- **Framework**: Next.js 13 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **UI Components**: shadcn/ui + Radix UI
+- **Icons**: Lucide React
+- **Animations**: Framer Motion
+- **Payments**: Stripe
+- **Database**: Supabase
+- **Deployment**: Netlify
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- npm or yarn
+- Stripe account (for payments)
+- Supabase account (for database)
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone https://github.com/your-username/your-repo.git
+cd your-repo
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Copy the environment file:
+```bash
+cp .env.example .env
+```
+
+4. Add your environment variables to `.env`:
+```env
+# Stripe
+STRIPE_SECRET_KEY=sk_test_your_stripe_secret_key
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_your_stripe_publishable_key
+
+# Supabase
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+
+# App URL
+NEXT_PUBLIC_URL=http://localhost:3000
+```
+
+5. Start the development server:
+```bash
+npm run dev
+```
+
+6. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Project Structure
+
+```
+├── app/                    # Next.js App Router pages
+│   ├── api/               # API routes
+│   │   └── checkout/      # Stripe checkout endpoint
+│   ├── about/             # About page
+│   ├── cart/              # Shopping cart page
+│   ├── checkout/          # Checkout success page
+│   ├── contact/           # Contact page
+│   ├── product/[slug]/    # Dynamic product pages
+│   └── shop/              # Shop/catalog page
+├── components/
+│   ├── layout/            # Header, Footer, Logo
+│   ├── popup/             # Exit intent and social proof popups
+│   ├── products/          # ProductCard component
+│   ├── sections/          # Homepage sections (Hero, Benefits, etc.)
+│   └── ui/                # shadcn/ui components
+├── context/               # React context (CartContext)
+├── data/                  # Static product data
+├── hooks/                 # Custom React hooks
+├── lib/                   # Utility functions
+└── types/                 # TypeScript type definitions
+```
+
+## Pages
+
+| Route | Description |
+|-------|-------------|
+| `/` | Homepage with hero, featured products, reviews, FAQ |
+| `/shop` | Full product catalog |
+| `/product/[slug]` | Individual product detail page |
+| `/cart` | Shopping cart |
+| `/checkout/success` | Order confirmation page |
+| `/about` | About the company |
+| `/contact` | Contact form |
+
+## Deployment
+
+### Netlify
+
+This project is configured for Netlify deployment with the `@netlify/plugin-nextjs` plugin.
+
+1. Push your code to GitHub
+2. Connect your repository to Netlify
+3. Add environment variables in Netlify dashboard:
+   - `STRIPE_SECRET_KEY`
+   - `NEXT_PUBLIC_URL` (your Netlify URL)
+   - Supabase keys (if using)
+
+The `netlify.toml` file handles the build configuration automatically.
+
+### Build Commands
+
+```bash
+# Production build
+npm run build
+
+# Start production server
+npm run start
+
+# Type checking
+npm run typecheck
+
+# Linting
+npm run lint
+```
+
+## Stripe Setup
+
+1. Create a [Stripe account](https://dashboard.stripe.com)
+2. Get your API keys from **Developers > API Keys**
+3. For testing, use test mode keys (`sk_test_...` and `pk_test_...`)
+4. For production, use live mode keys (`sk_live_...` and `pk_live_...`)
+5. Configure your webhook endpoint in Stripe Dashboard for order confirmations
+
+## Customization
+
+### Adding Products
+
+Edit `data/products.json` to add or modify products:
+
+```json
+{
+  "id": "unique-id",
+  "name": "Product Name",
+  "slug": "product-slug",
+  "price": 99.99,
+  "description": "Product description",
+  "image": "https://images.pexels.com/...",
+  "category": "Category Name"
+}
+```
+
+### Styling
+
+- Global styles: `app/globals.css`
+- Tailwind config: `tailwind.config.ts`
+- Theme colors can be customized in the Tailwind config
+
+## License
+
+MIT License - feel free to use this for your own projects!
+
+## Support
+
+For questions or issues, please open a GitHub issue.
